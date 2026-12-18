@@ -7,7 +7,7 @@ ACA is intentionally decoupled from your existing Rust MCP server:
 
 ## Ready-made option: the `aca` plugin (recommended)
 
-`termux/mcp-plugin/` is a drop-in tool for the Termux Rust MCP server in `examples/termux-rust-mcp/`:
+`termux/mcp-plugin/` is a drop-in tool for the Termux Rust MCP server in `mcp/`:
 
 ```bash
 bash termux/install.sh            # aca-cli + ~/.config/aca/config.json (add your token)

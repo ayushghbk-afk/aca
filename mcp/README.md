@@ -1,4 +1,4 @@
-# Example MCP server: Termux Rust MCP (v3.3.0)
+# Termux Rust MCP server (v3.3.0)
 
 The MCP server this project was built and tested with. It gives an AI client a
 shell, files, jobs, memory and plugins on the phone, and the `aca` plugin in
@@ -15,7 +15,7 @@ AI client ──MCP──> Termux Rust MCP ──plugin_run "aca"──> aca-cli
 ## Set up
 ```bash
 # 1. MCP server (builds with Rust, starts a Cloudflare quick tunnel)
-cd examples/termux-rust-mcp && chmod +x *.sh && ./install.sh && ./run-all.sh
+cd mcp/scripts && chmod +x *.sh && ./install.sh && ./run-all.sh
 
 # 2. ACA client + config (paste the token from ACA Control -> Settings)
 cd ../../termux && bash install.sh
