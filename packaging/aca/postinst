@@ -1,0 +1,12 @@
+#!/data/data/com.termux/files/usr/bin/sh
+P="${PREFIX:-/data/data/com.termux/files/usr}"
+CFG="$HOME/.config/aca"
+mkdir -p "$CFG" && chmod 700 "$CFG"
+if [ ! -f "$CFG/config.json" ]; then
+  printf '{\n  "url": "http://127.0.0.1:8787",\n  "token": "",\n  "timeout_sec": 15.0,\n  "client_id": "termux-mcp-aca"\n}\n' > "$CFG/config.json"
+  chmod 600 "$CFG/config.json"
+fi
+mkdir -p "$HOME/.termux-mcp/plugins/aca"
+cp "$P/share/aca/mcp-plugin/plugin.json" "$P/share/aca/mcp-plugin/run.py" "$HOME/.termux-mcp/plugins/aca/"
+echo "[aca] Installed. Install the ACA Control app, start its server, then run: aca-setup"
+exit 0

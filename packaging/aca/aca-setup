@@ -1,0 +1,20 @@
+#!/data/data/com.termux/files/usr/bin/bash
+# aca-setup [TOKEN]: save the ACA app token (ACA Control -> Settings -> API Token) and test it.
+set -eu
+CFG="$HOME/.config/aca/config.json"
+T="${1:-${ACA_TOKEN:-}}"
+if [ -z "$T" ]; then read -rsp "Paste ACA token: " T; echo; fi
+mkdir -p "$(dirname "$CFG")"; chmod 700 "$(dirname "$CFG")"
+python3 - "$CFG" "$T" <<'PY'
+import json, os, sys
+p, t = sys.argv[1], sys.argv[2]
+c = {"url": "http://127.0.0.1:8787", "timeout_sec": 15.0, "client_id": "termux-mcp-aca"}
+if os.path.exists(p):
+    try: c.update(json.load(open(p)))
+    except Exception: pass
+c["token"] = t
+json.dump(c, open(p, "w"), indent=2)
+os.chmod(p, 0o600)
+PY
+echo "[aca] token saved. Testing..."
+aca-cli status || echo "[aca] could not reach the app: open ACA Control and tap Start Server."

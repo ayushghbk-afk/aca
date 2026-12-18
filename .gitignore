@@ -17,3 +17,6 @@ local.properties
 .env
 debug.keystore
 .android-preview/
+
+# shared debug key so CI-built APKs update over each other
+!android/debug.keystore

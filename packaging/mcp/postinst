@@ -1,0 +1,4 @@
+#!/data/data/com.termux/files/usr/bin/sh
+mkdir -p "$HOME/mcp-workspace" "$HOME/.termux-mcp/plugins" "$HOME/.termux-mcp/skills" 2>/dev/null
+echo "[mcp] Installed. Start it with: mcp start"
+exit 0

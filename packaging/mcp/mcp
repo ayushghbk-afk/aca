@@ -1,0 +1,75 @@
+#!/data/data/com.termux/files/usr/bin/bash
+# mcp: run the Termux MCP server and its Cloudflare tunnel.
+#   mcp start [--local]   start server (+ tunnel unless --local), print connector URL
+#   mcp stop | status | url | logs | token | autostart on|off
+set -u
+D="$HOME/.termux-mcp"; RUN="$D/run"; ENVF="$HOME/.termux-mcp.env"
+PORT="${MCP_PORT:-8765}"
+mkdir -p "$RUN"
+
+load_token() {
+  if [ ! -f "$ENVF" ]; then
+    printf 'MCP_TOKEN=%s\n' "$(od -An -N32 -tx1 /dev/urandom | tr -d ' \n')" > "$ENVF"
+    chmod 600 "$ENVF"
+  fi
+  . "$ENVF"
+}
+alive() { [ -f "$1" ] && kill -0 "$(cat "$1")" 2>/dev/null; }
+stop_pid() { alive "$1" && kill "$(cat "$1")" 2>/dev/null; rm -f "$1"; }
+
+cmd_start() {
+  local local_only=0; [ "${1:-}" = "--local" ] && local_only=1
+  load_token
+  command -v termux-wake-lock >/dev/null 2>&1 && termux-wake-lock
+  mkdir -p "$HOME/mcp-workspace"
+  if alive "$RUN/server.pid"; then
+    echo "server already running (pid $(cat "$RUN/server.pid"))"
+  else
+    MCP_TOKEN="$MCP_TOKEN" MCP_PORT="$PORT" MCP_WORKSPACE="${MCP_WORKSPACE:-$HOME/mcp-workspace}" \
+      nohup termux-rust-mcp >> "$RUN/server.log" 2>&1 &
+    echo $! > "$RUN/server.pid"
+    sleep 1
+    alive "$RUN/server.pid" || { echo "server failed to start, see: mcp logs"; exit 1; }
+  fi
+  if [ "$local_only" = 1 ]; then
+    echo "local only: http://127.0.0.1:$PORT/mcp/$MCP_TOKEN"; return
+  fi
+  if alive "$RUN/tunnel.pid" && [ -s "$RUN/url" ]; then
+    cmd_url; return
+  fi
+  stop_pid "$RUN/tunnel.pid"; : > "$RUN/tunnel.log"; rm -f "$RUN/url"
+  nohup cloudflared tunnel --no-autoupdate --url "http://127.0.0.1:$PORT" > "$RUN/tunnel.log" 2>&1 &
+  echo $! > "$RUN/tunnel.pid"
+  local u=""
+  for _ in $(seq 1 40); do
+    u=$(grep -o 'https://[a-z0-9-]*\.trycloudflare\.com' "$RUN/tunnel.log" | head -1)
+    [ -n "$u" ] && break; sleep 1
+  done
+  if [ -z "$u" ]; then echo "tunnel URL not found yet, see: mcp logs"; exit 1; fi
+  printf '%s/mcp/%s\n' "$u" "$MCP_TOKEN" > "$RUN/url"; chmod 600 "$RUN/url"
+  cmd_url
+}
+cmd_url() {
+  [ -s "$RUN/url" ] || { echo "no tunnel URL yet; run: mcp start"; exit 1; }
+  echo; echo "Add this as a custom connector in Claude (keep it secret):"; cat "$RUN/url"; echo
+}
+cmd_status() {
+  alive "$RUN/server.pid" && echo "server: running (pid $(cat "$RUN/server.pid")) on 127.0.0.1:$PORT" || echo "server: stopped"
+  alive "$RUN/tunnel.pid" && echo "tunnel: running" || echo "tunnel: stopped"
+}
+case "${1:-help}" in
+  start) shift; cmd_start "${1:-}";;
+  stop) stop_pid "$RUN/tunnel.pid"; stop_pid "$RUN/server.pid"; rm -f "$RUN/url"; echo stopped;;
+  restart) "$0" stop; sleep 1; "$0" start;;
+  status) cmd_status;;
+  url) cmd_url;;
+  logs) tail -n 40 "$RUN/server.log" "$RUN/tunnel.log" 2>/dev/null;;
+  token) load_token; echo "$MCP_TOKEN";;
+  autostart)
+    if [ "${2:-}" = "on" ]; then
+      mkdir -p "$HOME/.termux/boot"
+      printf '#!/data/data/com.termux/files/usr/bin/bash\ntermux-wake-lock\nmcp start\n' > "$HOME/.termux/boot/mcp-start"
+      chmod 755 "$HOME/.termux/boot/mcp-start"; echo "autostart on (needs the Termux:Boot app installed and opened once)"
+    else rm -f "$HOME/.termux/boot/mcp-start"; echo "autostart off"; fi;;
+  *) sed -n '2,4p' "$0" | sed 's/^# \?//';;
+esac
