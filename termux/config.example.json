@@ -1,0 +1,6 @@
+{
+  "url": "http://127.0.0.1:8765",
+  "token": "REPLACE_WITH_ACA_TOKEN_FROM_APP_SETTINGS",
+  "timeout_sec": 15.0,
+  "client_id": "termux-rust-mcp"
+}

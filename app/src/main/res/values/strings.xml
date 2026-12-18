@@ -1,0 +1,24 @@
+<resources>
+    <string name="app_name">ACA Control</string>
+    <string name="accessibility_service_label">ACA Automation Engine</string>
+    <string name="accessibility_service_description">Allows Android Control API (ACA) to inspect visible UI elements and execute user-authorized touch gestures and navigation actions on localhost.</string>
+    <string name="notification_service_label">ACA Notification Bridge</string>
+
+    <string name="nav_dashboard">Control</string>
+    <string name="nav_inspect">Inspect</string>
+    <string name="nav_activity">Activity</string>
+    <string name="nav_settings">Settings</string>
+
+    <string name="emergency_stop">Emergency Stop</string>
+    <string name="automation_enabled_label">Automation Active</string>
+    <string name="automation_paused_label">Automation Paused</string>
+    <string name="server_running">Localhost Server Active</string>
+    <string name="server_stopped">Localhost Server Stopped</string>
+
+    <string name="notif_channel_bridge_name">ACA Local API Bridge</string>
+    <string name="notif_channel_bridge_desc">Persistent status and quick Emergency Stop for the localhost automation server</string>
+    <string name="notif_channel_capture_name">ACA Screen Capture</string>
+    <string name="notif_channel_capture_desc">Active when MediaProjection screen capture is authorized</string>
+    <string name="notif_channel_confirm_name">Sensitive Action Approvals</string>
+    <string name="notif_channel_confirm_desc">Prompts requiring explicit user approval before sensitive automation actions</string>
+</resources>

@@ -1,0 +1,6 @@
+{
+  "name": "ACA Control",
+  "description": "Android Control API (ACA) - Localhost automation bridge for UI inspection, touch gestures, notifications, SAF files, and Termux integration.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
