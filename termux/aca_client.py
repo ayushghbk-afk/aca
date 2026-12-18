@@ -23,7 +23,7 @@ from typing import Any, Dict, Optional, Tuple
 
 
 DEFAULT_CONFIG_PATH = Path.home() / ".config" / "aca" / "config.json"
-DEFAULT_URL = "http://127.0.0.1:8765"
+DEFAULT_URL = "http://127.0.0.1:8787"
 
 
 def load_config(config_path: Optional[str] = None) -> Dict[str, Any]:
@@ -75,7 +75,7 @@ class AcaClient:
                 f"Refusing non-localhost ACA URL '{base_url}'. Only 127.0.0.1/localhost is permitted."
             )
         self.host = parsed.hostname
-        self.port = parsed.port or 8765
+        self.port = parsed.port or 8787
         self.token = token
         self.timeout_sec = timeout_sec
         self.client_id = client_id

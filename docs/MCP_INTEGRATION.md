@@ -1,13 +1,24 @@
 # Integrating Your Existing Rust MCP Server with ACA
 
 ACA is intentionally decoupled from your existing Rust MCP server:
-- The **Android APK** exposes the authenticated `127.0.0.1:8765` HTTP/WebSocket bridge.
+- The **Android APK** exposes the authenticated `127.0.0.1:8787` HTTP/WebSocket bridge.
 - The **Termux client (`aca-cli`)** provides a zero-dependency CLI & Python wrapper.
 - Your **existing Rust MCP server** remains untouched and solely owned by you.
 
+## Ready-made option: the `aca` plugin (recommended)
+
+`termux/mcp-plugin/` is a drop-in tool for the Termux Rust MCP server in `examples/termux-rust-mcp/`:
+
+```bash
+bash termux/install.sh            # aca-cli + ~/.config/aca/config.json (add your token)
+bash termux/mcp-plugin/install.sh # installs the plugin into ~/.termux-mcp/plugins/aca
+```
+
+Call it with `plugin_run` name `aca`, input `{"args": ["click", "Wi-Fi", "--by", "text"]}`. `args` is exactly what you would type after `aca-cli`. The result is ACA's JSON envelope (`status`, `verified`, `confirmation_required`, `automation_disabled`), so the agent sees whether the UI really changed. `watch` is blocked because it never ends; run it with `job_start` instead.
+
 ## Option A: Direct Localhost HTTP from Rust (`reqwest` / `ureq`)
 
-Read `ACA_URL` (default `http://127.0.0.1:8765`) and `ACA_TOKEN` from `~/.config/aca/config.json` or environment variables:
+Read `ACA_URL` (default `http://127.0.0.1:8787`) and `ACA_TOKEN` from `~/.config/aca/config.json` or environment variables:
 
 ```rust
 // Example snippet for your existing Rust MCP tool handler
@@ -51,7 +62,7 @@ let json: serde_json::Value = serde_json::from_slice(&output.stdout)?;
 
 ## Real-Time Screen & Notification Events
 
-Subscribe to `ws://127.0.0.1:8765/api/v1/events` (with `Authorization: Bearer <token>`) or spawn `aca-cli watch` to receive JSON-lines for:
+Subscribe to `ws://127.0.0.1:8787/api/v1/events` (with `Authorization: Bearer <token>`) or spawn `aca-cli watch` to receive JSON-lines for:
 - `window_changed`
 - `screen_changed`
 - `notification_posted` / `notification_removed`

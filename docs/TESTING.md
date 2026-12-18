@@ -50,4 +50,4 @@ aca-cli watch
 Because no physical Samsung Galaxy F15 or ADB emulator is attached in this cloud build environment, the following behaviors require on-device verification after sideloading:
 - One UI 7/8 (Android 16) Accessibility Service persistence under Samsung background-app throttling.
 - Physical `MediaProjection` status bar chip and hardware buffer capture across screen rotations on Galaxy F15.
-- End-to-end `Termux` -> `127.0.0.1:8765` -> `Rust MCP` latency and gesture completion timing in live third-party apps.
+- End-to-end `Termux` -> `127.0.0.1:8787` -> `Rust MCP` latency and gesture completion timing in live third-party apps.

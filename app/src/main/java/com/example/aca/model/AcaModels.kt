@@ -269,7 +269,7 @@ enum class ThemeMode {
 }
 
 data class AcaSettings(
-  val port: Int = 8765,
+  val port: Int = 8787,
   val rateLimitPerMinute: Int = 120,
   val requireSensitiveConfirmation: Boolean = true,
   val themeMode: ThemeMode = ThemeMode.LIGHT,

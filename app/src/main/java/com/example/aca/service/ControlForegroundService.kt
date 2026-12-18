@@ -132,7 +132,7 @@ class ControlForegroundService : Service() {
         PendingIntent.FLAG_IMMUTABLE,
       )
 
-    val port = container.stateManager.serverPort.value.takeIf { it > 0 } ?: 8765
+    val port = container.stateManager.serverPort.value.takeIf { it > 0 } ?: 8787
     val autoEnabled = container.stateManager.automationEnabled.value
     val title =
       if (autoEnabled) "ACA Localhost Bridge • 127.0.0.1:$port"

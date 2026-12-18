@@ -1,6 +1,6 @@
 # Android Control API (ACA) — HTTP & WebSocket API Reference (`v1`)
 
-Base URL: `http://127.0.0.1:8765` (loopback only, configurable port `1024–65535`).
+Base URL: `http://127.0.0.1:8787` (loopback only, configurable port `1024–65535`).
 
 ## Authentication
 

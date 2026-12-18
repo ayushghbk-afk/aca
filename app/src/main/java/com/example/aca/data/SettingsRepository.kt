@@ -38,7 +38,7 @@ class SettingsRepository(private val context: Context) {
   val settingsFlow: Flow<AcaSettings> =
     context.acaSettingsDataStore.data.map { prefs ->
       AcaSettings(
-        port = (prefs[Keys.PORT] ?: 8765).coerceIn(1024, 65535),
+        port = (prefs[Keys.PORT] ?: 8787).coerceIn(1024, 65535),
         rateLimitPerMinute = (prefs[Keys.RATE_LIMIT] ?: 120).coerceIn(10, 600),
         requireSensitiveConfirmation = prefs[Keys.REQUIRE_CONFIRM] ?: true,
         themeMode =

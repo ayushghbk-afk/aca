@@ -24,7 +24,7 @@ class AutomationStateManager {
   private val _serverRunning = MutableStateFlow(false)
   val serverRunning: StateFlow<Boolean> = _serverRunning.asStateFlow()
 
-  private val _serverPort = MutableStateFlow(8765)
+  private val _serverPort = MutableStateFlow(8787)
   val serverPort: StateFlow<Int> = _serverPort.asStateFlow()
 
   private val _permissionStatus = MutableStateFlow(PermissionStatusSnapshot())
